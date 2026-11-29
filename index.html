@@ -37,6 +37,50 @@ footer{margin-top:28px;font-size:12px;color:#ad9fc1;line-height:1.7}.footlinks{d
 @media(max-width:620px){.insightGrid{gap:8px;padding:13px 13px 0}.insightTile{padding:11px}.insightValue{font-size:22px}.analyticsGrid{padding:13px;gap:10px}.graphCard{padding:13px}.badgeBuilder{grid-template-columns:1fr;padding:16px;gap:19px}.badgePreview{max-width:315px}.badgeActions .btn{flex:1;text-align:center;padding:10px 12px;font-size:12px}.donutWrap{gap:12px}.chartBox{min-height:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 #reportingGuide{scroll-margin-top:18px}.reportSteps{padding-left:20px;margin:8px 0 10px}.reportSteps li{padding-left:4px;margin:6px 0}#reportingGuide p{margin:8px 0}#reportingGuide a{color:#d4b6fb}
+
+.personalNote{margin:0 0 12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#291f39;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.personalNote h3{font-size:14px;margin:0 0 7px;color:#ddafff}.personalNote p{margin:5px 0;color:var(--muted)}.personalNote strong{color:var(--fg)}.personalNote ul{margin:5px 0 0;padding-left:18px}.personalNote li+li{margin-top:4px}
+.personalMilestone{height:8px;background:#49365e;border-radius:20px;overflow:hidden;margin:10px 0 5px}.personalMilestone span{display:block;height:100%;background:#b88bea;border-radius:20px}
+.consistencyNote{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.3}
+@media(max-width:650px){.profileInfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.profileInfo .miniStat{min-width:0;padding:10px 8px}.profileInfo .miniStat .label{overflow-wrap:anywhere}.profileInfo .miniStat strong{font-size:clamp(13px,4vw,19px);overflow-wrap:anywhere}.personalNote{padding:12px}.controls .field{min-width:0}.controls select{max-width:100%}}
+
+/* Compact consistency view: only the information needed for ranking. */
+.consistencyMode .tableHead,.consistencyMode .personRow{grid-template-columns:58px minmax(0,1fr) minmax(100px,150px)}
+.consistencyMode .tableHead>span:last-child,.consistencyMode .consistencyValue{text-align:right}
+.consistencyMode .personRow{padding-block:12px}
+.consistencyValue{min-width:0;display:block;font-variant-numeric:tabular-nums}
+.consistencyValue strong{display:block;font-size:16px;color:var(--fg)}
+.consistencyValue small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:3px}
+.consistencyMode .personName{overflow-wrap:anywhere}
+.consistencyMode .personID{margin-top:3px}
+.consistencyHelp{margin-top:8px}.consistencyHelp summary{cursor:pointer;color:#d6b6fa;font-weight:650}.consistencyHelp p{margin:6px 0 0}
+.consistencySummary{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#291f39;margin:0 0 12px}
+.consistencySummaryTitle{font-size:12px;color:#ddafff;font-weight:750;margin-bottom:9px}
+.consistencySummaryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.consistencySummaryGrid>div+div{border-left:1px solid var(--line);padding-left:10px}
+.consistencySummaryGrid strong{font-size:19px;display:block;font-variant-numeric:tabular-nums}
+.consistencySummaryGrid small{font-size:11px;color:var(--muted)}
+.personalNote.compact{padding:12px 14px;margin-bottom:10px}
+.personalNote.compact h3{margin:0}
+.personalTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.personalTop strong{font-size:15px;font-variant-numeric:tabular-nums}
+.personalNote.compact .personalMilestone{margin:9px 0 5px;height:7px}
+.personalNote.compact p{margin:5px 0 0;font-size:12px}
+@media(max-width:650px){.consistencyMode .tableHead,.consistencyMode .personRow{grid-template-columns:38px minmax(0,1fr) 82px;gap:5px;padding-inline:11px}.consistencyMode .personRow{padding-block:11px}.consistencyValue strong{font-size:14px}.consistencyValue small{font-size:10px}.consistencySummaryGrid strong{font-size:17px}.consistencySummaryGrid>div+div{padding-left:7px}.personalNote.compact{padding:11px 12px}}
+
+/* Keep desktop labels and inline date; simplify participant profile only on narrow screens. */
+.profileMobileLabel{display:none}
+@media(max-width:650px){
+ .profileDate{display:block}
+ .profileDateSeparator,.profileDesktopLabel{display:none}
+ .profileMobileLabel{display:inline}
+ .profileHead{gap:8px}
+ .profileHead>div:first-child{min-width:0;flex:1}
+ .profileHead .profileActions{flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:7px}
+ .profileHead .profileActions .close{font-size:13px;padding:7px 10px}
+ .profileInfo .miniStat{display:flex;flex-direction:column;justify-content:space-between}
+ .profileInfo .miniStat strong{margin-top:auto}
+}
 </style>
 </head>
 <body>
@@ -109,11 +153,11 @@ footer{margin-top:28px;font-size:12px;color:#ad9fc1;line-height:1.7}.footlinks{d
   </section>
   <div class="tips"><div class="tipsTitle">🪢 How to take part</div><div class="tipsBody">Set your daily and weekly targets for every challenge week you report, including previous weeks. <a href="#reportingGuide">See how to report or update your targets.</a></div></div>
   <section class="panel" id="leaderboard">
-    <div class="panelHead"><div><h2 id="leaderboardTitle">🏆 Target-achievement leaderboard</h2><p class="sub" id="leaderboardSubtitle">Ranks are based on achievement against each participant’s own weekly targets. Only participant-submitted records count.</p></div><div class="field"><label for="period">Reporting period</label><select class="control" id="period"><option value="4">Week 4 · 26 Nov–2 Dec</option></select></div></div>
-    <div class="controls"><div class="field"><label for="search">Find participant</label><input id="search" class="control search" placeholder="Name or MSC ID" autocomplete="off"></div><div class="field"><label for="sort">Rank by</label><select id="sort" class="control"><option value="achievement">🎯 Target achievement</option><option value="skips">🪢 Total skips</option><option value="name">Name A–Z (directory)</option></select></div><div class="field"><label for="filter">Show</label><select id="filter" class="control"><option value="all">Everyone</option><option value="reported">Reported</option><option value="targets">Targets needed</option></select></div></div>
-    <div class="tableHead"><span>Rank</span><span>Participant</span><span class="hideSmall">Skips</span><span class="hideSmall">Weekly target</span><span class="achievementHead"><span class="desktopMetricLabel">Achievement</span><span class="mobileMetricLabel" id="mobileMetricHeader">Achievement</span></span><span class="reportDays">Days</span><span class="hideSmall">Status</span></div>
+    <div class="panelHead"><div><h2 id="leaderboardTitle">🏆 Personal target achievement</h2><p class="sub" id="leaderboardSubtitle">Ranked by recorded skips relative to each member’s own target, not volume or consistency.</p></div><div class="field"><label for="period">Reporting period</label><select class="control" id="period"><option value="4">Week 4 · 26 Nov–2 Dec</option></select></div></div>
+    <div class="controls"><div class="field"><label for="search">Find participant</label><input id="search" class="control search" placeholder="Name or MSC ID" autocomplete="off"></div><div class="field"><label for="sort">Rank by</label><select id="sort" class="control"><option value="achievement">🎯 Target achievement</option><option value="skips">🪢 Total skips</option><option value="consistency">📅 Consistency</option><option value="name">Name A–Z (directory)</option></select></div><div class="field"><label for="filter">Show</label><select id="filter" class="control"><option value="all">Everyone</option><option value="reported">Reported</option><option value="targets">Targets needed</option></select></div></div>
+    <div class="tableHead" id="leaderTableHead"><span>Rank</span><span>Participant</span><span class="hideSmall">Skips</span><span class="hideSmall">Weekly target</span><span class="achievementHead"><span class="desktopMetricLabel" id="desktopMetricHeader">Achievement</span><span class="mobileMetricLabel" id="mobileMetricHeader">Achievement</span></span><span class="reportDays" id="daysHeader">Days</span><span class="hideSmall">Status</span></div>
     <div id="leaderRows"><div class="norecords">Loading participant records…</div></div>
-    <div class="helpStrip">The rank number changes with <b>Rank by</b>: target achievement and total skips each have their own independent rankings. Members without targets can still rank by total skips. Blank days mean <b>not reported</b>, not zero.</div>
+    <div class="helpStrip"><span id="rankingHelp">Each ranking is independent. Blank days mean not reported, not zero.</span><details class="consistencyHelp"><summary>How consistency works</summary><p>Record skips on five different days in a full week to achieve 100% consistency, regardless of your skip count. Rest days do not need to be reported for consistency, and extra skipping days do not earn extra credit. The final day, 24 December, counts as one day.</p><p>All reported weeks ranks completed weeks only. Select the current week to see progress so far. Consistency Club tracks your progress across the entire challenge, including the current week, up to 36 days.</p></details></div>
   </section>
   <section id="profile" class="panel profile hide" aria-label="Participant progress" aria-live="polite"></section>
   <footer id="reportingGuide"><strong>How to report your skips and targets</strong><ol class="reportSteps"><li>Open the <a href="https://docs.google.com/forms/d/1oXPt0AENl7h6BFENRHrx220W7J_QhWmtA1Wk6iJpFYw/viewform" target="_blank" rel="noopener noreferrer">MSC reporting form</a> and select your name.</li><li>Choose <b>Set or update my targets</b>. Select a week and enter both your daily and weekly targets. Repeat for each previous week you have reported and for the current week.</li><li>Choose <b>Submit daily skips</b> to record your skips or a rest day. To catch up, choose <b>Submit a previous week's records</b> and select that week.</li><li>To change a target, submit new targets for the same week. To fix a skip count, choose <b>Correct a previous entry</b>.</li></ol><p>Your dashboard updates automatically. If a day is unreported, leave it blank.</p><div class="footlinks"><a href="#leaderboard">Back to leaderboard</a></div></footer>
@@ -152,6 +196,76 @@ function loadFeed(){if(isFetching)return;if(!FEED_URL.startsWith('https://script
 function model(){if(!feed)return [];const m=new Map();(feed.roster||[]).forEach(p=>{const id=String(p.id||'');if(!/^MSC-\d{3}$/.test(id))return;m.set(id,{id,name:String(p.name||id),targets:Array.isArray(p.targets)?p.targets:[],dailyTargets:Array.isArray(p.dailyTargets)?p.dailyTargets:[],days:[],issues:new Set()})});(feed.daily||[]).forEach(r=>{const p=m.get(r.id);if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(String(r.date))||!Number.isInteger(Number(r.week))||Number(r.week)<1||Number(r.week)>8)return;const skips=n(r.skips);if(skips===null||skips<0)return;p.days.push({date:r.date,week:Number(r.week),skips,activity:String(r.activity||'')})});(feed.targetIssues||[]).forEach(x=>{const p=m.get(x.id);if(p&&Number(x.week)>=1&&Number(x.week)<=8)p.issues.add(Number(x.week))});return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name))}
 function weekMetric(p,w){const days=p.days.filter(d=>d.week===w);const skips=days.reduce((s,d)=>s+d.skips,0);const target=positive(p.targets[w-1]);return {week:w,days:days.length,skips,target,hasReport:days.length>0,issue:p.issues.has(w),pct:days.length&&target?100*skips/target:null}}
 function metric(p){const ws=period==='all'?WEEKS.map((_,i)=>weekMetric(p,i+1)):[weekMetric(p,Number(period))];const reported=ws.filter(x=>x.hasReport);const skips=reported.reduce((s,x)=>s+x.skips,0);const target=reported.reduce((s,x)=>s+(x.target||0),0);const missing=reported.some(x=>!x.target);const issue=ws.some(x=>x.issue);const achievement=reported.length&&!missing&&target>0?100*skips/target:null;const showTarget=period==='all'?(target||null):ws[0].target;return {skips,showTarget,achievement,days:reported.reduce((s,x)=>s+x.days,0),hasReport:reported.length>0,missing,issue,rankable:achievement!==null,status:issue?'Target not saved':!reported.length?'Not reported':missing?'Set target':'Recorded',weekly:ws}}
+// Count distinct recorded positive-skip dates, capping credit within each challenge week.
+function consistencyMetric(p,selected,today=ghToday(),includeOpen=false){
+ const indices=selected==='all'?WEEKS.map((_,i)=>i):[Number(selected)-1];
+ const weeks=indices.filter(i=>WEEKS[i]&&WEEKS[i].from<=today&&(selected!=='all'||includeOpen||WEEKS[i].to<today)).map(i=>{
+  const w=WEEKS[i],goal=Math.min(5,Math.round((Date.parse(w.to)-Date.parse(w.from))/86400000)+1);
+  const end=today<w.to?today:w.to;
+  const entries=p.days.filter(d=>d.week===i+1&&d.date>=w.from&&d.date<=end);
+  const reported=new Set(entries.map(d=>d.date)).size,active=new Set(entries.filter(d=>d.skips>0).map(d=>d.date)).size;
+  const elapsed=Math.round((Date.parse(end)-Date.parse(w.from))/86400000)+1;
+  return {week:i+1,active,credited:Math.min(goal,active),goal,reported,unreported:Math.max(0,elapsed-reported),open:today<=w.to};
+ });
+ const sum=k=>weeks.reduce((total,w)=>total+w[k],0);
+ const active=sum('active'),credited=sum('credited'),goal=sum('goal'),reported=sum('reported'),unreported=sum('unreported');
+ return {weeks,active,credited,goal,reported,unreported,pct:goal&&reported?100*credited/goal:null,open:weeks.some(w=>w.open)};
+}
+function consistencyRankMap(people){
+ const eligible=people.filter(p=>p.c.pct!==null).sort((a,b)=>b.c.pct-a.c.pct||a.name.localeCompare(b.name));
+ const ranks=new Map();let previous=null,rank=0;
+ eligible.forEach((p,i)=>{if(previous===null||Math.abs(previous-p.c.pct)>1e-8)rank=i+1;ranks.set(p.id,rank);previous=p.c.pct});
+ return ranks;
+}
+const MSC_MILESTONES=[[1,'Getting Started'],[5,'Building Momentum'],[10,'Finding Your Rhythm'],[15,'Consistency Club'],[20,'Keeping the Rhythm'],[25,'Commitment Champion'],[30,'Going Strong'],[35,'MSC Legend'],[36,'Final Milestone']];
+function personalFeedback(p,m,c,today=ghToday()){
+ const messages=[],all=consistencyMetric(p,'all',today),validWeeks=all.weeks.filter(w=>!w.open);
+ let streak=0,best=0;
+ for(const w of validWeeks){streak=w.credited===w.goal?streak+1:0;best=Math.max(best,streak)}
+ if(best>=2)messages.push(best+' consecutive weeks of hitting your skipping-day goal!');
+ if(c.goal&&c.credited===c.goal&&(period!=='all'||best<2))messages.push(period==='all'?'You hit your skipping-day goal in every completed week!':'You hit your skipping-day goal for this week!');
+ if(m.achievement!==null&&m.achievement>=100)messages.push('You reached '+percent(m.achievement)+' of your personal skip target.');
+ const completed=validWeeks.filter(w=>w.reported>0);
+ if(completed.length>=2){
+  const last=completed[completed.length-1],prior=completed[completed.length-2];
+  const lastSkips=weekMetric(p,last.week).skips,priorSkips=weekMetric(p,prior.week).skips;
+  if(last.week===prior.week+1&&lastSkips>priorSkips&&priorSkips>0&&(period==='all'||Number(period)===last.week))messages.push('Your recorded skips increased by '+percent((lastSkips-priorSkips)*100/priorSkips)+' from Week '+prior.week+' to Week '+last.week+'.');
+ }
+ if(m.hasReport&&m.skips>0&&messages.length===0)messages.push('You have recorded '+fmt(m.skips)+' skips in this period. Every session counts!');
+ if(!messages.length)messages.push(c.goal===0?(period==='all'?'Your first completed-week consistency score will appear when Week 1 ends.':'This reporting period has not started yet. Your challenge progress is still shown below.'):!c.reported?'No activity records are available for this period yet. Every recorded session is a step forward.':'Your recorded days help you stay accountable. Your next recorded session is a fresh opportunity.');
+ return messages.slice(0,3);
+}
+function currentConsistency(p,today=ghToday()){const i=WEEKS.findIndex(w=>today>=w.from&&today<=w.to);return i<0?null:consistencyMetric(p,String(i+1),today).weeks[0]}
+function currentConsistencyText(p){const w=currentConsistency(p);return w?'Week '+w.week+': '+w.credited+'/'+w.goal+' qualifying days · ongoing':''}
+// Keep the milestone names for possible future badges; the card explains numerical progress.
+function consistencyJourneyFeedback(days){
+ const progress=100*days/36;
+ const displayPct=Number(progress.toFixed(1))+'%';
+ const next=MSC_MILESTONES.find(x=>x[0]>days);
+ let headline;
+ if(days===0)headline='Your consistency journey starts with your first recorded skipping day.';
+ else if(days===1)headline='You have taken the first step! '+displayPct+' of your journey completed.';
+ else if(days===18)headline='You are halfway there! 50% of your journey completed.';
+ else if(days===35)headline='Almost there! '+displayPct+' of your journey completed.';
+ else if(days===36)headline='Congratulations! You have achieved 100% of your consistency goal.';
+ else headline='You have completed '+displayPct+' of your consistency journey!';
+ let detail='';
+ if(next){
+  const remaining=next[0]-days;
+  if(days===0)detail='Your first milestone: 1 qualifying skipping day.';
+  else if(next[0]===36)detail=remaining===1?'One more qualifying skipping day to complete your consistency journey.':remaining+' more qualifying skipping days to complete your consistency journey.';
+  else detail=(remaining===1?'One more qualifying skipping day':remaining+' more qualifying skipping days')+' to reach your '+next[0]+'-day milestone.';
+ }
+ return {headline,detail,progress};
+}
+function personalPanels(p,m,c){
+ const all=consistencyMetric(p,'all',ghToday(),true),days=all.credited;
+ const {headline,detail,progress}=consistencyJourneyFeedback(days);
+ const messages=personalFeedback(p,m,c).slice(0,2),current=currentConsistency(p);
+ const currentPanel=current?'<div class="personalNote compact"><div class="personalTop"><h3>📅 Week '+current.week+' progress</h3><strong>'+current.credited+'/'+current.goal+' days</strong></div><div class="personalMilestone" role="progressbar" aria-label="Current week progress" aria-valuemin="0" aria-valuemax="'+current.goal+'" aria-valuenow="'+current.credited+'"><span style="width:'+(100*current.credited/current.goal)+'%"></span></div><p>'+(current.credited===current.goal?'Weekly goal achieved!':'Week ongoing')+'</p></div>':'';
+ return '<div class="personalNote compact"><h3>✨ Something to celebrate</h3><p>'+messages.map(escapeHtml).join(' ')+'</p></div>'+currentPanel+
+ '<div class="personalNote compact"><div class="personalTop"><h3>🏅 Consistency Club</h3><strong>'+fmt(days)+'/36 days</strong></div><div class="personalMilestone" role="progressbar" aria-label="Entire challenge consistency progress" aria-valuemin="0" aria-valuemax="36" aria-valuenow="'+days+'"><span style="width:'+progress+'%"></span></div><p><strong>'+escapeHtml(headline)+'</strong></p>'+(detail?'<p>'+escapeHtml(detail)+'</p>':'')+'</div>';
+}
 function badge(status){return `<span class="tag ${status==='Recorded'?'good':status==='Not reported'?'empty':'warn'}">${escapeHtml(status)}</span>`}
 function statCard(title,value,note){return `<div class="stat"><div class="statLabel">${title}</div><div class="statValue">${value}</div><div class="statNote">${note}</div></div>`}
 // The club target is a growing pledge from submitted personal weekly targets, not an invented fixed number.
@@ -247,7 +361,7 @@ function setupBadge(){
 }
 // Each ranking is calculated across ALL registered members before filters are applied.
 // Members without a submitted goal can rank by skips but never by target achievement.
-let liveRankMaps={achievement:new Map(),skips:new Map()};
+let liveRankMaps={achievement:new Map(),skips:new Map(),consistency:new Map()};
 function makeRankMap(people,mode){
  const eligible=people.filter(p=>mode==='skips'?p.m.hasReport:p.m.rankable);
  eligible.sort((a,b)=>mode==='skips'?(b.m.skips-a.m.skips||a.name.localeCompare(b.name)):(b.m.achievement-a.m.achievement||b.m.skips-a.m.skips||a.name.localeCompare(b.name)));
@@ -257,27 +371,31 @@ function makeRankMap(people,mode){
 }
 function render(){
  challengeInfo();if(!feed)return;
- const people=model().map(p=>({...p,m:metric(p)}));
- liveRankMaps={achievement:makeRankMap(people,'achievement'),skips:makeRankMap(people,'skips')};
+ const people=model().map(p=>({...p,m:metric(p),c:consistencyMetric(p,period)}));
+ liveRankMaps={achievement:makeRankMap(people,'achievement'),skips:makeRankMap(people,'skips'),consistency:consistencyRankMap(people)};
  renderClub(people);renderAnalytics(people,clubSnapshot);
  const sort=$('sort').value;
- const title=sort==='skips'?'🪢 Total-skips leaderboard':sort==='name'?'👥 Participant directory':'🏆 Target-achievement leaderboard';
+ const title=sort==='skips'?'🪢 Total-skips leaderboard':sort==='name'?'👥 Participant directory':sort==='consistency'?'📅 Consistency leaderboard':'🏆 Personal target achievement';
  const description=sort==='skips'
   ?'Ranked by total recorded skips. All members with a submitted activity can rank, even if their weekly targets are missing.'
   :sort==='name'
    ?'Browse everyone alphabetically. Choose a performance ranking to see rank numbers.'
-   :'Ranked by recorded skips as a percentage of each member’s weekly target. A target is required to earn a rank here.';
+   :sort==='consistency'?(period==='all'?'Completed weeks only. Current-week progress is in participant profiles.':Number(period)===Number(currentWeek())?'Week in progress · Rankings are provisional.':'Recorded skipping days against the weekly goal.'):'Ranked by recorded skips relative to each member’s own target, not volume or consistency. A target is required.';
  $('leaderboardTitle').textContent=title;
  $('leaderboardSubtitle').textContent=description;
- $('mobileMetricHeader').textContent=sort==='skips'?'Skips':sort==='name'?'Skips':'Achievement';
- const ranks=sort==='skips'?liveRankMaps.skips:sort==='achievement'?liveRankMaps.achievement:new Map();
+ $('leaderboard').classList.toggle('consistencyMode',sort==='consistency');
+ $('leaderTableHead').innerHTML=sort==='consistency'?'<span>Rank</span><span>Participant</span><span>Consistency</span>':"<span>Rank</span><span>Participant</span><span class=\"hideSmall\">Skips</span><span class=\"hideSmall\">Weekly target</span><span class=\"achievementHead\"><span class=\"desktopMetricLabel\" id=\"desktopMetricHeader\">Achievement</span><span class=\"mobileMetricLabel\" id=\"mobileMetricHeader\">Achievement</span></span><span class=\"reportDays\" id=\"daysHeader\">Days</span><span class=\"hideSmall\">Status</span>";
+ if(sort!=='consistency')$('mobileMetricHeader').textContent=sort==='skips'||sort==='name'?'Skips':'Achievement';
+ $('rankingHelp').textContent=sort==='consistency'?'Five skipping days per full week. Equal scores share a rank.':'Each ranking is independent. Blank days mean not reported, not zero.';
+ const ranks=sort==='name'?new Map():liveRankMaps[sort];
  const query=$('search').value.trim().toLowerCase();const filter=$('filter').value;
  let list=people.filter(p=>(p.name+' '+p.id).toLowerCase().includes(query));
  if(filter==='reported')list=list.filter(p=>p.m.hasReport);
  if(filter==='targets')list=list.filter(p=>p.m.issue||((period==='all'?p.targets.some(t=>!positive(t)):!positive(p.targets[Number(period)-1]))));
- list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='skips'?b.m.skips-a.m.skips||a.name.localeCompare(b.name):((b.m.achievement??-1)-(a.m.achievement??-1))||b.m.skips-a.m.skips||a.name.localeCompare(b.name));
+ list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='consistency'?((b.c.pct??-1)-(a.c.pct??-1))||a.name.localeCompare(b.name):sort==='skips'?b.m.skips-a.m.skips||a.name.localeCompare(b.name):((b.m.achievement??-1)-(a.m.achievement??-1))||b.m.skips-a.m.skips||a.name.localeCompare(b.name));
  $('leaderRows').innerHTML=list.map(p=>{
   const rank=ranks.has(p.id)?'#'+ranks.get(p.id):'—';
+  if(sort==='consistency')return '<button type="button" class="personRow" data-id="'+escapeHtml(p.id)+'" aria-label="Open '+escapeHtml(p.name)+' results"><span class="rank">'+rank+'</span><span><span class="personName">'+escapeHtml(p.name)+'</span><span class="personID">'+escapeHtml(p.id)+'</span></span><span class="consistencyValue"><strong>'+percent(p.c.pct)+'</strong><small>'+(p.c.pct===null?'No records':p.c.credited+'/'+p.c.goal+' days')+'</small></span></button>';
   const mobileContext=sort==='skips'
    ?`Target ${fmt(p.m.showTarget)} · ${percent(p.m.achievement)} achieved · ${p.m.days} day${p.m.days===1?'':'s'}`
    :`${p.m.hasReport?fmt(p.m.skips):'—'} skips · ${fmt(p.m.showTarget)} target · ${p.m.days} day${p.m.days===1?'':'s'}`;
@@ -289,8 +407,13 @@ function render(){
 }
 function dayTile(date,entry,dailyTarget){const label=date.slice(8,10)+' '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(date+'T00:00:00Z').getUTCDay()];if(!entry)return `<div class="dayTile notreported"><div class="dayLabel">${label}</div><div class="dayCount">—</div><div class="dayType">Not reported</div></div>`;const activity=entry.activity;const rest=activity==='Rest day'||activity==='Active rest day (with skips)';const missed=activity==='Missed planned session';const desc=missed?'Missed':rest?entry.skips>0?'Active rest':'Rest':'Completed';return `<div class="dayTile ${missed?'missed':rest?'rest':''}"><div class="dayLabel">${label}</div><div class="dayCount">${fmt(entry.skips)}</div><div class="dayType">${desc}</div>${dailyTarget&&!rest?`<div class="dayTarget">/ ${fmt(dailyTarget)}</div>`:''}</div>`}
 function weekCard(p,w){const x=weekMetric(p,w);const range=WEEKS[w-1];const dates=[];for(let d=range.from;d<=range.to;d=datePlus(d,1))dates.push(d);const entries=new Map(p.days.filter(d=>d.week===w).map(d=>[d.date,d]));const target=positive(p.dailyTargets[w-1]);const tiles=dates.map(d=>dayTile(d,entries.get(d),target)).join('');const issue=x.issue?'<div class="issue">Your latest target update did not pass validation. Please submit your daily and weekly targets again through the form. Weekly target must be at least your daily target.</div>':'';return `<div class="weekCard"><div class="weekTitle"><b>Week ${w} · ${escapeHtml(range.label)}</b>${badge(x.issue?'Target not saved':x.hasReport?!x.target?'Set target':'Recorded':'Not reported')}</div><div class="weekMeta"><strong>${x.hasReport?fmt(x.skips):'—'}</strong> skips / <strong>${fmt(x.target)}</strong> weekly target · ${x.hasReport?percent(x.pct):'—'}<br>${x.days} of ${dates.length} day${dates.length>1?'s':''} reported · Daily target: ${fmt(target)}</div><div class="daysGrid">${tiles}</div>${issue}</div>`}
-function renderProfile(p){const w=period==='all'?WEEKS.map((_,i)=>i+1):[Number(period)];const m=p.m;const cards=w.map(i=>weekCard(p,i)).join('');const detail=$('profile');detail.innerHTML=`<div class="profileHead"><div><div class="eyebrow">PARTICIPANT PROGRESS</div><h2>${escapeHtml(p.name)}</h2><p class="sub">${escapeHtml(p.id)} · Only Google Form submissions</p></div><div class="profileActions"><button class="close profileBadgeBtn" id="profileBadge" type="button">Make my badge</button><button class="close" id="closeProfile" type="button">Close</button></div></div><div class="profileInfo"><div class="miniStat"><div class="label">Official skips</div><strong>${m.hasReport?fmt(m.skips):'—'}</strong></div><div class="miniStat"><div class="label">Weekly target${period==='all'?'s':''}</div><strong>${fmt(m.showTarget)}</strong></div><div class="miniStat"><div class="label">Achievement</div><strong>${percent(m.achievement)}</strong></div><div class="miniStat"><div class="label">Reported days</div><strong>${fmt(m.days)}</strong></div><div class="miniStat"><div class="label">Target achievement rank</div><strong>${liveRankMaps.achievement.has(p.id)?'#'+liveRankMaps.achievement.get(p.id):'—'}</strong></div><div class="miniStat"><div class="label">Total skips rank</div><strong>${liveRankMaps.skips.has(p.id)?'#'+liveRankMaps.skips.get(p.id):'—'}</strong></div></div><div class="weeksGrid">${cards}</div>`;detail.classList.remove('hide');$('closeProfile').onclick=closeProfile;$('profileBadge').onclick=()=>{const select=$('badgeMember');select.value=p.id;$('badgeNickname').value='';drawBadge();$('memberBadge').scrollIntoView({block:'start',behavior:'smooth'})}}
-function showProfile(id){selectedId=id;const p=model().map(p=>({...p,m:metric(p)})).find(x=>x.id===id);if(p){renderProfile(p);$('profile').scrollIntoView({block:'start',behavior:'smooth'})}}
+function consistencySummary(p,c){
+ const scope=period==='all'?'Completed weeks':c.open?'Week '+period+' · ongoing':'Week '+period;
+ const rank=liveRankMaps.consistency.has(p.id)?'#'+liveRankMaps.consistency.get(p.id):'—';
+ return '<div class="consistencySummary"><div class="consistencySummaryTitle">Consistency · '+escapeHtml(scope)+'</div><div class="consistencySummaryGrid"><div><strong>'+percent(c.pct)+'</strong><small>Score</small></div><div><strong>'+(c.pct===null?'—':c.credited+'/'+c.goal)+'</strong><small>Skipping days</small></div><div><strong>'+rank+'</strong><small>Rank</small></div></div></div>';
+}
+function renderProfile(p){const w=period==='all'?WEEKS.map((_,i)=>i+1):[Number(period)];const m=p.m,c=p.c||consistencyMetric(p,period);const cards=w.map(i=>weekCard(p,i)).join('');const detail=$('profile');detail.innerHTML=`<div class="profileHead"><div><div class="eyebrow">PARTICIPANT PROGRESS</div><h2>${escapeHtml(p.name)}</h2><p class="sub">${escapeHtml(p.id)} · ${escapeHtml(period==='all'?'All reported weeks':'Week '+period)}${period==='all'?'':'<span class="profileDate"><span class="profileDateSeparator"> · </span>'+escapeHtml(WEEKS[Number(period)-1].label)+'</span>'}</p></div><div class="profileActions"><button class="close profileBadgeBtn" id="profileBadge" type="button">Make my badge</button><button class="close" id="closeProfile" type="button">Close</button></div></div><div class="profileInfo"><div class="miniStat"><div class="label">${period==='all'?'Total skips':'Weekly skips'}</div><strong>${m.hasReport?fmt(m.skips):'—'}</strong></div><div class="miniStat"><div class="label">${period==='all'?'<span class="profileDesktopLabel">Total weekly targets</span><span class="profileMobileLabel">Combined target</span>':'Weekly target'}</div><strong>${fmt(m.showTarget)}</strong></div><div class="miniStat"><div class="label">Target achievement</div><strong>${percent(m.achievement)}</strong></div><div class="miniStat"><div class="label">${period==='all'?'<span class="profileDesktopLabel">Total reported days</span><span class="profileMobileLabel">Reported days</span>':'Reported days'}</div><strong>${fmt(m.days)}</strong></div><div class="miniStat"><div class="label"><span class="profileDesktopLabel">Target achievement rank</span><span class="profileMobileLabel">Target rank</span></div><strong>${liveRankMaps.achievement.has(p.id)?'#'+liveRankMaps.achievement.get(p.id):'—'}</strong></div><div class="miniStat"><div class="label">Total skips rank</div><strong>${liveRankMaps.skips.has(p.id)?'#'+liveRankMaps.skips.get(p.id):'—'}</strong></div></div>${consistencySummary(p,c)}${personalPanels(p,m,c)}<div class="weeksGrid">${cards}</div>`;detail.classList.remove('hide');$('closeProfile').onclick=closeProfile;$('profileBadge').onclick=()=>{const select=$('badgeMember');select.value=p.id;$('badgeNickname').value='';drawBadge();$('memberBadge').scrollIntoView({block:'start',behavior:'smooth'})}}
+function showProfile(id){selectedId=id;const p=model().map(p=>({...p,m:metric(p),c:consistencyMetric(p,period)})).find(x=>x.id===id);if(p){renderProfile(p);$('profile').scrollIntoView({block:'start',behavior:'smooth'})}}
 function closeProfile(){selectedId=null;$('profile').classList.add('hide');$('profile').innerHTML=''}
 function init(){setupBadge();initPeriod();challengeInfo();$('period').addEventListener('change',e=>{period=e.target.value;closeProfile();render()});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('filter').addEventListener('change',render);$('refreshBtn').addEventListener('click',loadFeed);loadFeed();setInterval(()=>{if(!document.hidden)loadFeed()},120000)}
 init();
