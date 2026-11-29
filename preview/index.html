@@ -225,13 +225,34 @@ function personalFeedback(p,m,c,today=ghToday()){
 }
 function currentConsistency(p,today=ghToday()){const i=WEEKS.findIndex(w=>today>=w.from&&today<=w.to);return i<0?null:consistencyMetric(p,String(i+1),today).weeks[0]}
 function currentConsistencyText(p){const w=currentConsistency(p);return w?'Week '+w.week+': '+w.credited+'/'+w.goal+' qualifying days · ongoing':''}
-function personalPanels(p,m,c){
- const all=consistencyMetric(p,'all',ghToday(),true),days=all.credited,earned=MSC_MILESTONES.filter(x=>x[0]<=days).pop(),next=MSC_MILESTONES.find(x=>x[0]>days);
+// Keep the milestone names for possible future badges; the card explains numerical progress.
+function consistencyJourneyFeedback(days){
  const progress=100*days/36;
+ const displayPct=Number(progress.toFixed(1))+'%';
+ const next=MSC_MILESTONES.find(x=>x[0]>days);
+ let headline;
+ if(days===0)headline='Your consistency journey starts with your first recorded skipping day.';
+ else if(days===1)headline='You have taken the first step! '+displayPct+' of your journey completed.';
+ else if(days===18)headline='You are halfway there! 50% of your journey completed.';
+ else if(days===35)headline='Almost there! '+displayPct+' of your journey completed.';
+ else if(days===36)headline='Congratulations! You have achieved 100% of your consistency goal.';
+ else headline='You have completed '+displayPct+' of your consistency journey!';
+ let detail='';
+ if(next){
+  const remaining=next[0]-days;
+  if(days===0)detail='Your first milestone: 1 qualifying skipping day.';
+  else if(next[0]===36)detail=remaining===1?'One more qualifying skipping day to complete your consistency journey.':remaining+' more qualifying skipping days to complete your consistency journey.';
+  else detail=(remaining===1?'One more qualifying skipping day':remaining+' more qualifying skipping days')+' to reach your '+next[0]+'-day milestone.';
+ }
+ return {headline,detail,progress};
+}
+function personalPanels(p,m,c){
+ const all=consistencyMetric(p,'all',ghToday(),true),days=all.credited;
+ const {headline,detail,progress}=consistencyJourneyFeedback(days);
  const messages=personalFeedback(p,m,c).slice(0,2),current=currentConsistency(p);
  const currentPanel=current?'<div class="personalNote compact"><div class="personalTop"><h3>📅 Week '+current.week+' progress</h3><strong>'+current.credited+'/'+current.goal+' days</strong></div><div class="personalMilestone" role="progressbar" aria-label="Current week progress" aria-valuemin="0" aria-valuemax="'+current.goal+'" aria-valuenow="'+current.credited+'"><span style="width:'+(100*current.credited/current.goal)+'%"></span></div><p>'+(current.credited===current.goal?'Weekly goal achieved!':'Week ongoing')+'</p></div>':'';
  return '<div class="personalNote compact"><h3>✨ Something to celebrate</h3><p>'+messages.map(escapeHtml).join(' ')+'</p></div>'+currentPanel+
- '<div class="personalNote compact"><div class="personalTop"><h3>🏅 Consistency Club</h3><strong>'+fmt(days)+'/36 days</strong></div><div class="personalMilestone" role="progressbar" aria-label="Entire challenge consistency progress" aria-valuemin="0" aria-valuemax="36" aria-valuenow="'+days+'"><span style="width:'+progress+'%"></span></div><p><strong>'+escapeHtml(earned?earned[1]:'Your journey starts here')+'</strong></p><p>'+escapeHtml(next?'Next: '+next[1]+' · '+(next[0]-days)+' '+(next[0]-days===1?'day':'days')+' to go':'Final milestone achieved!')+'</p></div>';
+ '<div class="personalNote compact"><div class="personalTop"><h3>🏅 Consistency Club</h3><strong>'+fmt(days)+'/36 days</strong></div><div class="personalMilestone" role="progressbar" aria-label="Entire challenge consistency progress" aria-valuemin="0" aria-valuemax="36" aria-valuenow="'+days+'"><span style="width:'+progress+'%"></span></div><p><strong>'+escapeHtml(headline)+'</strong></p>'+(detail?'<p>'+escapeHtml(detail)+'</p>':'')+'</div>';
 }
 function badge(status){return `<span class="tag ${status==='Recorded'?'good':status==='Not reported'?'empty':'warn'}">${escapeHtml(status)}</span>`}
 function statCard(title,value,note){return `<div class="stat"><div class="statLabel">${title}</div><div class="statValue">${value}</div><div class="statNote">${note}</div></div>`}
