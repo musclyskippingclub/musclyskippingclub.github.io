@@ -208,16 +208,16 @@ function personalFeedback(p,m,c,today=ghToday()){
  const messages=[],all=consistencyMetric(p,'all',today),validWeeks=all.weeks.filter(w=>!w.open);
  let streak=0,best=0;
  for(const w of validWeeks){streak=w.credited===w.goal?streak+1:0;best=Math.max(best,streak)}
- if(c.goal&&c.credited===c.goal)messages.push(period==='all'?'You have reached your recorded skipping-day goal in every completed week!':'You have reached your recorded skipping-day goal for this reporting period!');
- if(best>=2)messages.push('Across the challenge, you have achieved the skipping-day goal for '+best+' consecutive completed weeks.');
- if(m.achievement!==null&&m.achievement>=100)messages.push('You have achieved '+percent(m.achievement)+' of your personal skipping target for this period.');
+ if(best>=2)messages.push(best+' consecutive weeks of hitting your skipping-day goal!');
+ if(c.goal&&c.credited===c.goal&&(period!=='all'||best<2))messages.push(period==='all'?'You hit your skipping-day goal in every completed week!':'You hit your skipping-day goal for this week!');
+ if(m.achievement!==null&&m.achievement>=100)messages.push('You reached '+percent(m.achievement)+' of your personal skip target.');
  const completed=validWeeks.filter(w=>w.reported>0);
  if(completed.length>=2){
   const last=completed[completed.length-1],prior=completed[completed.length-2];
   const lastSkips=weekMetric(p,last.week).skips,priorSkips=weekMetric(p,prior.week).skips;
   if(last.week===prior.week+1&&lastSkips>priorSkips&&priorSkips>0&&(period==='all'||Number(period)===last.week))messages.push('Your recorded skips increased by '+percent((lastSkips-priorSkips)*100/priorSkips)+' from Week '+prior.week+' to Week '+last.week+'.');
  }
- if(m.hasReport&&m.skips>0&&messages.length===0)messages.push('You have recorded '+fmt(m.skips)+' skips in this period. Every session contributes to your journey.');
+ if(m.hasReport&&m.skips>0&&messages.length===0)messages.push('You have recorded '+fmt(m.skips)+' skips in this period. Every session counts!');
  if(!messages.length)messages.push(c.goal===0?(period==='all'?'Your first completed-week consistency score will appear when Week 1 ends.':'This reporting period has not started yet. Your challenge progress is still shown below.'):!c.reported?'No activity records are available for this period yet. Every recorded session is a step forward.':'Your recorded days help you stay accountable. Your next recorded session is a fresh opportunity.');
  return messages.slice(0,3);
 }
